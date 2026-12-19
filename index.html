@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site name</title>
+<meta name="description" content="A sentence about what this site is.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead page">
+  <p class="masthead__name">Site name</p>
+  <p class="masthead__tagline">A sentence about what this site is.</p>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="article.html">Article</a></li>
+      <li><a href="elements.html">Elements</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="page">
+  <h1>Page title</h1>
+  <p class="lede">A sentence about what this site is.</p>
+
+  <h2>Section heading</h2>
+  <p>This is a template. Each page is one HTML file that links to a single stylesheet, so it opens from a folder on disk with nothing else running.</p>
+  <p>The header and footer are copied into every page by hand. There is no build step, so adding a page means copying one of these files and editing the navigation in all of them. That is the cost of having no tools to install.</p>
+  <p>Fonts, sizes, spacing and color live as custom properties at the top of style.css. Change a value there and every page follows.</p>
+
+  <h2>Pages</h2>
+  <ul class="index-list">
+    <li>
+      <a href="article.html">Article</a>
+      <p>The article layout, with a lede, a quote and a sidenote.</p>
+    </li>
+    <li>
+      <a href="elements.html">Elements</a>
+      <p>Every element the stylesheet covers, on one page.</p>
+    </li>
+    <li>
+      <a href="article.html">Third page</a>
+      <p>Points at the article page until you add a file of your own.</p>
+    </li>
+    <li>
+      <a href="elements.html">Fourth page</a>
+      <p>Copy an existing page, then change this link and the line below it.</p>
+    </li>
+  </ul>
+
+  <h2>Updates</h2>
+  <ul class="index-list">
+    <li>
+      <a href="article.html">First entry</a>
+      <p><time datetime="2026-01-01">1 January 2026</time></p>
+    </li>
+    <li>
+      <a href="article.html">Second entry</a>
+      <p><time datetime="2025-12-15">15 December 2025</time></p>
+    </li>
+    <li>
+      <a href="article.html">Third entry</a>
+      <p><time datetime="2025-11-02">2 November 2025</time></p>
+    </li>
+  </ul>
+</main>
+
+<footer class="site-footer page">
+  <p>Site name. A line of footer text.</p>
+</footer>
+</body>
+</html>

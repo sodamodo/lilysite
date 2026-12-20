@@ -1,5 +1,7 @@
 /* Lilysite - monochrome brutalist Aero
-   Every color is R=G=B. Type scales fluidly from phone to wide desktop.
+   Every color is R=G=B. Type, spacing, rules, shadows, notches and the
+   background grid all scale on the same 320px -> 2560px slope, so the page
+   keeps the same proportions at any width.
    Nothing is rounded, nothing is blurred: heavy black rules, hard offset
    shadows, hard-stop gloss bands. */
 
@@ -24,44 +26,64 @@
   --ink-soft:  var(--g-800);
   --ink-faint: var(--g-700);
 
-  /* fluid type: 320px -> 1600px viewport */
-  --step--2: clamp(0.72rem, 0.70rem + 0.12vw, 0.80rem);
-  --step--1: clamp(0.84rem, 0.81rem + 0.17vw, 0.95rem);
-  --step-0:  clamp(1.00rem, 0.96rem + 0.22vw, 1.15rem);
-  --step-1:  clamp(1.18rem, 1.10rem + 0.40vw, 1.45rem);
-  --step-2:  clamp(1.40rem, 1.25rem + 0.72vw, 1.85rem);
-  --step-3:  clamp(1.66rem, 1.40rem + 1.25vw, 2.45rem);
-  --step-4:  clamp(1.95rem, 1.52rem + 2.10vw, 3.25rem);
-  --step-5:  clamp(2.30rem, 1.60rem + 3.40vw, 4.30rem);
+  /* fluid type. Each step is the larger of two curves:
+     - a gentle 320px -> 2560px ramp, which governs phones through laptops;
+     - a straight share of the viewport, which takes over above ~1850px.
+     The page column is a flat 80vw, so without the second curve the text would
+     stop growing while the panel around it kept widening. The two meet without
+     a step, and every step uses the same pair of slopes, so the ratios between
+     them hold at any width. */
+  --step--2: max(clamp(0.72rem, 0.70rem + 0.12vw, 0.89rem), min(0.72vw, 1.73rem));
+  --step--1: max(clamp(0.84rem, 0.81rem + 0.17vw, 1.08rem), min(0.87vw, 2.09rem));
+  --step-0:  max(clamp(1.00rem, 0.96rem + 0.22vw, 1.31rem), min(1.05vw, 2.52rem));
+  --step-1:  max(clamp(1.18rem, 1.10rem + 0.40vw, 1.74rem), min(1.40vw, 3.36rem));
+  --step-2:  max(clamp(1.40rem, 1.25rem + 0.72vw, 2.40rem), min(1.93vw, 4.63rem));
+  --step-3:  max(clamp(1.66rem, 1.40rem + 1.25vw, 3.40rem), min(2.74vw, 6.57rem));
+  --step-4:  max(clamp(1.95rem, 1.52rem + 2.10vw, 4.60rem), min(3.71vw, 8.90rem));
+  --step-5:  max(clamp(2.30rem, 1.60rem + 3.40vw, 6.00rem), min(4.84vw, 11.6rem));
 
-  /* fluid spacing */
-  --space-1: clamp(0.35rem, 0.30rem + 0.25vw, 0.55rem);
-  --space-2: clamp(0.60rem, 0.52rem + 0.40vw, 0.95rem);
-  --space-3: clamp(1.00rem, 0.85rem + 0.70vw, 1.60rem);
-  --space-4: clamp(1.60rem, 1.30rem + 1.40vw, 2.80rem);
-  --space-5: clamp(2.40rem, 1.90rem + 2.40vw, 4.40rem);
+  /* fluid spacing, built the same way so padding tracks the type */
+  --space-1: max(clamp(0.35rem, 0.30rem + 0.25vw, 0.70rem), min(0.56vw, 1.34rem));
+  --space-2: max(clamp(0.60rem, 0.52rem + 0.40vw, 1.16rem), min(0.94vw, 2.26rem));
+  --space-3: max(clamp(1.00rem, 0.85rem + 0.70vw, 1.95rem), min(1.57vw, 3.77rem));
+  --space-4: max(clamp(1.60rem, 1.30rem + 1.40vw, 3.55rem), min(2.86vw, 6.86rem));
+  --space-5: max(clamp(2.40rem, 1.90rem + 2.40vw, 5.75rem), min(4.64vw, 11.1rem));
 
-  --measure: 34rem;
-  --page: 62rem;
+  /* reading column: 72 characters of the current body size, so it grows with
+     the fluid type and never runs past the container on a phone */
+  --measure: min(72ch, 100%);
+  /* page column: 80% of the screen from 77.5rem up; below that it holds 62rem,
+     or the full width minus gutters on smaller screens (see .page) */
+  --page: max(62rem, 80vw);
+  --gutter: var(--space-3);
+  /* second column of the article layout */
+  --aside: clamp(13rem, 18vw, 30rem);
+  /* smallest a card may be before the grid drops a column */
+  --card: clamp(16rem, 18vw, 26rem);
 
   /* geometry: every corner is square */
   --radius-sm: 0;
   --radius: 0;
   --radius-lg: 0;
   --radius-pill: 0;
-  --notch: 0.9rem;
+  --notch: max(clamp(0.6rem, 0.52rem + 0.40vw, 1.4rem), min(0.88vw, 2.1rem));
 
-  /* heavy solid rules */
-  --border:       2px solid var(--g-950);
-  --border-mid:   3px solid var(--g-950);
-  --border-thick: 4px solid var(--g-950);
-  --slab: 0.7rem;
+  /* heavy solid rules: thicker on a bigger screen, never hairlines */
+  --bw-thin:  clamp(2px, 0.14vw, 5px);
+  --bw-mid:   clamp(3px, 0.21vw, 8px);
+  --bw-thick: clamp(4px, 0.28vw, 11px);
+  --border:       var(--bw-thin) solid var(--g-950);
+  --border-mid:   var(--bw-mid) solid var(--g-950);
+  --border-thick: var(--bw-thick) solid var(--g-950);
+  --slab: max(clamp(0.5rem, 0.44rem + 0.30vw, 1.1rem), min(0.69vw, 1.65rem));
 
   /* hard offset shadows: no blur, ever */
-  --shadow:     6px 6px 0 var(--g-950);
-  --shadow-sm:  3px 3px 0 var(--g-950);
-  --shadow-in:  inset 3px 3px 0 rgba(0, 0, 0, 0.30);
-  --shadow-out: 3px 3px 0 var(--g-0);
+  --sh:    clamp(4px, 0.42vw, 16px);
+  --sh-sm: clamp(2px, 0.21vw, 8px);
+  --shadow:     var(--sh) var(--sh) 0 var(--g-950);
+  --shadow-sm:  var(--sh-sm) var(--sh-sm) 0 var(--g-950);
+  --shadow-in:  inset var(--sh-sm) var(--sh-sm) 0 rgba(0, 0, 0, 0.30);
+  --shadow-out: var(--sh-sm) var(--sh-sm) 0 var(--g-0);
 
   --font-ui: "Segoe UI", Frutiger, "Frutiger Linotype", Tahoma, Verdana, system-ui, sans-serif;
   --font-text: "Segoe UI", Candara, Optima, Tahoma, system-ui, sans-serif;
@@ -90,9 +112,12 @@
     var(--g-100) 50% 100%
   );
 
-  /* background structure */
+  /* background structure: the grid tile and the diamonds scale with the
+     viewport, so the same number of cells crosses the screen at any width */
   --grid-line: rgba(0, 0, 0, 0.17);
-  --grid-step: 4.5rem;
+  --grid-step: clamp(3rem, 2.60rem + 2.00vw, 7rem);
+  --chip-step: clamp(4rem, 3.50rem + 2.40vw, 8.5rem);
+  --chip-half: calc(var(--chip-step) / 2);
   --chip: rgba(0, 0, 0, 0.07);
 }
 
@@ -111,6 +136,7 @@ body {
   font-size: var(--step-0);
   line-height: 1.6;
   color: var(--ink);
+  overflow-wrap: break-word;
   background-color: var(--g-200);
   background-image: linear-gradient(180deg, var(--g-50) 0%, var(--g-200) 55%, var(--g-400) 100%);
   background-attachment: fixed;
@@ -129,32 +155,28 @@ body::after {
   z-index: 0;
   pointer-events: none;
   background-repeat: repeat;
-  will-change: transform;
 }
 
 /* hard grid lines, fixed in place */
 body::before {
   background-image:
-    repeating-linear-gradient(90deg, var(--grid-line) 0 2px, rgba(0, 0, 0, 0) 2px var(--grid-step)),
-    repeating-linear-gradient(0deg, var(--grid-line) 0 2px, rgba(0, 0, 0, 0) 2px var(--grid-step));
+    repeating-linear-gradient(90deg, var(--grid-line) 0 var(--bw-thin), rgba(0, 0, 0, 0) var(--bw-thin) var(--grid-step)),
+    repeating-linear-gradient(0deg, var(--grid-line) 0 var(--bw-thin), rgba(0, 0, 0, 0) var(--bw-thin) var(--grid-step));
   opacity: 0.65;
 }
 
-/* diamonds and triangles, drifting slowly */
+/* diamonds and triangles, fixed in place */
 body::after {
   background-image:
     linear-gradient(45deg, var(--chip) 25%, rgba(0, 0, 0, 0) 25% 75%, var(--chip) 75%),
     linear-gradient(45deg, var(--chip) 25%, rgba(0, 0, 0, 0) 25% 75%, var(--chip) 75%),
     linear-gradient(135deg, var(--chip) 0 28%, rgba(0, 0, 0, 0) 28% 100%);
-  background-size: 13rem 13rem, 5.5rem 5.5rem, 22rem 22rem;
-  background-position: 0 0, 2.75rem 2.75rem, 0 0;
+  background-size:
+    calc(var(--chip-step) * 2.36) calc(var(--chip-step) * 2.36),
+    var(--chip-step) var(--chip-step),
+    calc(var(--chip-step) * 4) calc(var(--chip-step) * 4);
+  background-position: 0 0, var(--chip-half) var(--chip-half), 0 0;
   opacity: 0.9;
-  animation: drift-a 30s steps(12, end) infinite alternate;
-}
-
-@keyframes drift-a {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(2.75rem, -2.75rem, 0); }
 }
 
 /* ---------- layout ---------- */
@@ -162,7 +184,7 @@ body::after {
 .page {
   position: relative;
   z-index: 1;
-  width: min(100% - var(--space-3) * 2, var(--page));
+  width: min(100% - var(--gutter) * 2, var(--page));
   margin-inline: auto;
 }
 
@@ -205,7 +227,7 @@ main::before,
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 0.7rem;
+  height: var(--slab);
   background-image: var(--panel-band);
   border-bottom: var(--border);
   pointer-events: none;
@@ -281,7 +303,7 @@ main > *,
 }
 
 .masthead nav a:active {
-  transform: translate3d(3px, 3px, 0);
+  transform: translate3d(var(--sh-sm), var(--sh-sm), 0);
   box-shadow: 0 0 0 var(--g-950);
 }
 
@@ -441,7 +463,7 @@ hr {
 
 .index-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card)), 1fr));
   gap: var(--space-3);
   margin: 0 0 var(--space-3);
   padding: 0;
@@ -458,7 +480,7 @@ hr {
 
 /* hover: the card drops into its own shadow and inverts */
 .index-list > li:hover {
-  transform: translate3d(6px, 6px, 0);
+  transform: translate3d(var(--sh), var(--sh), 0);
   box-shadow: 0 0 0 var(--g-950);
   background-color: var(--g-950);
 }
@@ -601,6 +623,16 @@ li { margin-bottom: var(--space-1); }
 
 /* ---------- tables and controls (for the elements page) ---------- */
 
+/* wrap a wide table or any wide block in <div class="scroll-x"> so it scrolls
+   on its own instead of widening the page on a narrow screen */
+.scroll-x {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.scroll-x > table { margin-block: 0; }
+
 table {
   width: 100%;
   margin: var(--space-3) 0;
@@ -659,7 +691,7 @@ button:hover {
 }
 
 button:active {
-  transform: translate3d(3px, 3px, 0);
+  transform: translate3d(var(--sh-sm), var(--sh-sm), 0);
   box-shadow: 0 0 0 var(--g-950);
 }
 
@@ -713,7 +745,7 @@ thead th a:focus-visible,
 @media (min-width: 56rem) {
   .article-body {
     display: grid;
-    grid-template-columns: minmax(0, var(--measure)) minmax(0, 14rem);
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, var(--aside));
     column-gap: var(--space-4);
     align-items: start;
   }
@@ -729,12 +761,21 @@ thead th a:focus-visible,
   .article-body > blockquote { max-width: none; }
 }
 
+/* Past 100rem the page column is wide enough that a quote, figure or notice
+   held to the text measure leaves a dead band beside the sidenote. Let the
+   display blocks run the full two-column width instead. */
+@media (min-width: 100rem) {
+  .article-body > figure,
+  .article-body > blockquote,
+  .article-body > .notice {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
 /* ---------- motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after { animation: none; }
-
   *,
   *::before,
   *::after {

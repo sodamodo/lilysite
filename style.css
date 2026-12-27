@@ -622,6 +622,9 @@ ol, ul { padding-left: 1.4em; }
 
 li { margin-bottom: var(--space-1); }
 
+.article-body > ul { margin: 0; padding: 0; }
+.article-body > ul li { margin: 0; }
+
 /* ---------- tables and controls (for the elements page) ---------- */
 
 /* wrap a wide table or any wide block in <div class="scroll-x"> so it scrolls

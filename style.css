@@ -623,7 +623,7 @@ ol, ul { padding-left: 1.4em; }
 li { margin-bottom: var(--space-1); }
 
 .article-body > ul { margin: 0; padding: 0; }
-.article-body > ul li { margin: 0; }
+.article-body > ul li { margin: 0; margin-left: 1rem; }
 
 /* ---------- tables and controls (for the elements page) ---------- */
 
